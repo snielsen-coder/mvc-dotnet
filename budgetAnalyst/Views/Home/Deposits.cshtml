@@ -1,0 +1,61 @@
+@using Microsoft.VisualBasic
+@{
+    ViewData["Title"] = "Deposits";
+}
+
+@* content to display in the Deposit model as a list *@
+@model List<Deposit>
+
+
+<div class="text-center">
+    <h1 class="display-4">Deposits</h1>
+    </br>
+    </hr>
+    <h3>Total Deposits: $@ViewBag.Deposits</h3>
+    </br>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Date Created </th>
+                <th>Date Updated</th>
+                <th>Action</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @* loop through the expense object and display contents *@
+            @{
+                foreach (var deposit in Model)
+                {
+                    <tr>
+                        <td>
+                            @deposit.Id
+                        </td>
+                        <td>
+                            @deposit.Value
+                        </td>
+                        <td>
+                            @deposit.Description
+                        </td>
+                        <td>
+                            @deposit.DateCreated.ToString("dd/MM/yyyy")
+                        </td>                        
+                       <td>
+                            @deposit.DateUpdated.ToString("dd/MM/yyyy")
+                        </td>                                                
+                        <td>
+                            <a asp-action="CreateEditDeposit" asp-route-id="@deposit.Id">Edit</a>
+                            <a asp-action="DeleteDeposit"  asp-route-id="@deposit.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+<div class="text-center">
+    <a asp-controller="Home" asp-action="CreateEditDeposit" class="btn btn-primary">Create New</a>
+</div>

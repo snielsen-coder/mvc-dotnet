@@ -1,0 +1,61 @@
+@using Microsoft.VisualBasic
+@{
+    ViewData["Title"] = "Expenses";
+}
+
+@* content to display in the Expense model as a list *@
+@model List<Expense>
+
+
+<div class="text-center">
+    <h1 class="display-4">Expenses</h1>
+    </br>
+    </hr>
+    <h3>Total Expenses: $@ViewBag.Expenses</h3>
+    </br>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Date Created </th>
+                <th>Date Updated</th>
+                <th>Action</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @* loop through the expense object and display contents *@
+            @{
+                foreach (var expense in Model)
+                {
+                    <tr>
+                        <td>
+                            @expense.Id
+                        </td>
+                        <td>
+                            @expense.Value
+                        </td>
+                        <td>
+                            @expense.Description
+                        </td>
+                        <td>
+                            @expense.DateCreated.ToString("dd/MM/yyyy")
+                        </td>                        
+                       <td>
+                            @expense.DateUpdated.ToString("dd/MM/yyyy")
+                        </td>                                                
+                        <td>
+                            <a asp-action="CreateEditExpense" asp-route-id="@expense.Id">Edit</a>
+                            <a asp-action="DeleteExpense"  asp-route-id="@expense.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+<div class="text-center">
+    <a asp-controller="Home" asp-action="CreateEditExpense" class="btn btn-primary">Create New</a>
+</div>

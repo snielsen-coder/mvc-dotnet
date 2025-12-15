@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <a asp-controller="Home" asp-action="Expenses" class="btn btn-primary">Expense Overview</a>
+    @* <a asp-controller="Home" asp-action="CreateEditExpense" class="btn btn-primary">Create New Expense</a> *@
+    <a asp-controller="Home" asp-action="Deposits" class="btn btn-primary">Deposit Overview</a>
+    @* <a asp-controller="Home" asp-action="CreateEditDeposit" class="btn btn-primary">Create New Deposit</a> *@
+</div>
+</br></br>
+<div class="text-center">
+    <h3>Your balance today is: $@ViewBag.Balance</h3>
+</div>
